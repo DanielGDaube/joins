@@ -16,3 +16,7 @@ SELECT p.ProductID, p.ProductName, p.UnitPrice, c.CategoryName FROM products p
 INNER JOIN categories c ON p.CategoryID = c.CategoryID 
 WHERE UnitPrice = (SELECT MAX(UnitPrice) FROM products)
 ORDER BY CategoryName, ProductName;
+
+SELECT o.OrderID, o.ShipName, o.ShipAddress, s.CompanyName FROM orders o
+INNER JOIN shippers s ON o.ShipVia = s. ShipperID
+WHERE o.ShipCountry = "Germany";
