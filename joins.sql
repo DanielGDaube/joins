@@ -11,3 +11,8 @@ SELECT p.ProductID, p.ProductName, p.UnitPrice, c.CategoryName, s.CompanyName FR
 INNER JOIN categories c ON p.CategoryID = c.CategoryID
 INNER JOIN suppliers s ON p.SupplierID = s.SupplierID
 ORDER BY ProductName;
+
+SELECT p.ProductID, p.ProductName, p.UnitPrice, c.CategoryName FROM products p 
+INNER JOIN categories c ON p.CategoryID = c.CategoryID 
+WHERE UnitPrice = (SELECT MAX(UnitPrice) FROM products)
+ORDER BY CategoryName, ProductName;
