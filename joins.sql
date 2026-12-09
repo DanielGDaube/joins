@@ -20,3 +20,7 @@ ORDER BY CategoryName, ProductName;
 SELECT o.OrderID, o.ShipName, o.ShipAddress, s.CompanyName FROM orders o
 INNER JOIN shippers s ON o.ShipVia = s. ShipperID
 WHERE o.ShipCountry = "Germany";
+
+SELECT o.OrderID, o.OrderDate, o.ShipName, o.ShipAddress FROM orders o
+WHERE OrderID IN (SELECT OrderID FROM `order details` WHERE ProductID = 
+(SELECT ProductID FROM products WHERE ProductName = "Sasquatch Ale"));
